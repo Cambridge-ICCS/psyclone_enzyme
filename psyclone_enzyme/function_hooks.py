@@ -176,7 +176,7 @@ def _transform_subroutine_call(routine, call, reverse=True):
         seed = "1.0" if (output == reverse) else "0.0"
         parent.addchild(
             Assignment.create(Reference(shadow), Literal(seed, shadow.datatype)),
-            idx + int(reverse) + i,
+            idx + i + 1,
         )
 
     # Call function hook with interleaved primal/shadow argument pairs.
