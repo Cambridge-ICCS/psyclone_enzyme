@@ -38,6 +38,8 @@ jobs:
           - 21
           - 22
           - 23
+        psyclone:
+          - "v3.3.1"
     timeout-minutes: 60
     steps:
 
@@ -89,6 +91,6 @@ jobs:
         # Download default PSyclone config file
         mkdir -p tests/.psyclone
         curl -o tests/.psyclone/psyclone.cfg \
-          https://raw.githubusercontent.com/stfc/PSyclone/refs/heads/master/config/psyclone.cfg
+          "https://raw.githubusercontent.com/stfc/PSyclone/refs/tags/${{ matrix.psyclone }}/config/psyclone.cfg"
         # Run tests
         ninja check-psyclone-enzyme
