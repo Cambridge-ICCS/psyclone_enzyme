@@ -82,8 +82,8 @@ def _transform_function_call(routine, assign, call):
     created for each argument and is zeroed. Then the specified function hook is called
     on the primal function with interleaved primal and shadow arguments.
 
-    In the case of functions, it only makes sense to use `enzyme_autodiff`, so reverse
-    mode is assumed.
+    In the case of functions, only reverse mode is supported, so `enzyme_autodiff` hook
+    is always injected.
 
     :param routine: the routine containing the call.
     :type routine: :py:class:`psyclone.psyir.nodes.Routine`
