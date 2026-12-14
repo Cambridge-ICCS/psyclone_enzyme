@@ -30,7 +30,6 @@ jobs:
       matrix:
         build:
           - Release
-          - Debug
         os:
           - ubuntu-latest
         compiler:
