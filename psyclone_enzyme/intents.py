@@ -22,9 +22,7 @@ def _get_call_arg_intents(call):
     try:
         callee, arg_map = call.get_callee()
         dummy_args = callee.symbol_table.argument_list
-        return [
-            dummy_args[arg_map[i]].interface.access for i in range(len(call.arguments))
-        ]
+        return [dummy_args[arg].interface.access for arg in arg_map]
     except Exception:
         # Conservative fallback: treat every argument as intent(inout).
         return [ArgumentInterface.Access.READWRITE] * len(call.arguments)
