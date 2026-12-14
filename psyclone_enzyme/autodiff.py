@@ -15,10 +15,7 @@ are recognised, with arbitrarily many arguments.
 from psyclone.psyir.nodes import Assignment, Call, Literal, Reference, Routine
 from psyclone.psyir.symbols import (
     ArgumentInterface,
-    ContainerSymbol,
     DataSymbol,
-    ImportInterface,
-    RoutineSymbol
 )
 
 from psyclone_enzyme.imports import _get_enzyme_module_routine
@@ -53,7 +50,6 @@ def add_enzyme_autodiff(psyir, target_name):
     :type target_name: str
     """
     for routine in psyir.walk(Routine):
-
         # Function form: <y> = <f>(<x1>, <x2>, ...).
         for assign in routine.walk(Assignment, stop_type=Assignment):
             rhs = assign.rhs
@@ -94,7 +90,7 @@ def _transform_function_call(routine, assign, call):
         table.new_symbol(
             f"d{arg.symbol.name}",
             symbol_type=DataSymbol,
-            datatype=arg.symbol.datatype.copy()
+            datatype=arg.symbol.datatype.copy(),
         )
         for arg in args
     ]
@@ -105,7 +101,7 @@ def _transform_function_call(routine, assign, call):
     for i, shadow in enumerate(shadows):
         parent.addchild(
             Assignment.create(Reference(shadow), Literal("0.0", shadow.datatype)),
-            idx + 1 + i
+            idx + 1 + i,
         )
 
     # Call enzyme_autodiff with interleaved primal/shadow argument pairs
@@ -155,7 +151,7 @@ def _transform_subroutine_call(routine, call):
         shadow = table.new_symbol(
             f"d{arg.symbol.name}",
             symbol_type=DataSymbol,
-            datatype=arg.symbol.datatype.copy()
+            datatype=arg.symbol.datatype.copy(),
         )
         shadows.append(shadow)
         is_output.append(intents[i] in output_types)
@@ -167,7 +163,7 @@ def _transform_subroutine_call(routine, call):
         seed = "1.0" if output else "0.0"
         parent.addchild(
             Assignment.create(Reference(shadow), Literal(seed, shadow.datatype)),
-            idx + 1 + i
+            idx + 1 + i,
         )
 
     # Call enzyme_autodiff with interleaved primal/shadow argument pairs.

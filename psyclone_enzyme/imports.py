@@ -37,4 +37,4 @@ def _get_enzyme_module_routine(table, routine):
         enzyme_mod = table.new_symbol("enzyme", symbol_type=ContainerSymbol)
     return table.new_symbol(
         routine, symbol_type=RoutineSymbol, interface=ImportInterface(enzyme_mod)
-)
+    )
