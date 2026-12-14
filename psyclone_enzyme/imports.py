@@ -5,7 +5,7 @@ from psyclone.psyir.symbols import ContainerSymbol, ImportInterface, RoutineSymb
 __all__ = []
 
 
-def _get_or_import_routine(table, routine):
+def _get_enzyme_module_routine(table, routine):
     """Return a RoutineSymbol in the given symbol table.
 
     Looks up the symbol specified by the ``routine`` argument and specialises it to a

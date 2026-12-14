@@ -21,7 +21,7 @@ from psyclone.psyir.symbols import (
     RoutineSymbol
 )
 
-from psyclone_enzyme.imports import _get_or_import_routine
+from psyclone_enzyme.imports import _get_enzyme_module_routine
 from psyclone_enzyme.intents import _get_call_arg_intents
 
 __all__ = ["add_enzyme_autodiff"]
@@ -116,7 +116,7 @@ def _transform_function_call(routine, assign, call):
     for arg, shadow in zip(args, shadows):
         autodiff_args.append(arg.copy())
         autodiff_args.append(Reference(shadow))
-    autodiff = _get_or_import_routine(table, "enzyme_autodiff")
+    autodiff = _get_enzyme_module_routine(table, "enzyme_autodiff")
     parent.addchild(Call.create(autodiff, autodiff_args), idx + 1 + len(shadows))
 
 
@@ -176,5 +176,5 @@ def _transform_subroutine_call(routine, call):
     for arg, shadow in zip(args, shadows):
         autodiff_args.append(arg.copy())
         autodiff_args.append(Reference(shadow))
-    autodiff = _get_or_import_routine(table, "enzyme_autodiff")
+    autodiff = _get_enzyme_module_routine(table, "enzyme_autodiff")
     parent.addchild(Call.create(autodiff, autodiff_args), idx + 1 + len(shadows))
