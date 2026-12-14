@@ -65,7 +65,7 @@ def add_enzyme_function_hook(
         interfaces from the `enzyme` Fortran module
     :type explicit: bool
     :param activity_descriptors: map of activity descriptors to argument names
-    :type activity_descriptors: dict
+    :type activity_descriptors: dict[str, str]
     :raises ValueError: if ``explicit`` and ``activity_descriptors`` are both given,
         since the generated explicit interface has no activity-descriptor arguments.
     """
@@ -171,7 +171,7 @@ def _transform_function_call(
         interfaces from the `enzyme` Fortran module
     :type explicit: bool
     :param activity_descriptors: map of activity descriptors to argument names
-    :type activity_descriptors: dict
+    :type activity_descriptors: dict[str, str]
     """
     table = routine.symbol_table
     args = call.arguments
