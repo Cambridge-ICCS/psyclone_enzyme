@@ -69,7 +69,7 @@ jobs:
     - name: Install Enzyme
       run: |
         # Clone the Enzyme repo
-        git clone https://github.com/EnzymeAD/enzyme.git -b ${{ matrix.enzyme }}
+        git clone https://github.com/EnzymeAD/enzyme.git -b ${{ matrix.enzyme }} --depth=1
         cd enzyme
         # Generate Enzyme build system
         rm -rf build && mkdir build && cd build
