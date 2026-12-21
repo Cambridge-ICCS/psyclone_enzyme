@@ -23,7 +23,7 @@ concurrency:
 
 jobs:
   flang:
-    name: ${{matrix.compiler}} ${{matrix.llvm}} ${{matrix.build}}
+    name: ${{matrix.compiler}} ${{matrix.llvm}} ${{matrix.build}} Enzyme branch ${{matrix.enzyme}}
     runs-on: ${{matrix.os}}
     strategy:
       fail-fast: false
