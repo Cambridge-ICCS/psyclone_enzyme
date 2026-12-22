@@ -59,6 +59,11 @@ jobs:
       with:
         persist-credentials: false
 
+    - name: Configure ccache
+      uses: hendrikmuhs/ccache-action@d13549f86cd58e3d99fb3f66158fef93990948af # v1.2.28
+      with:
+        key: ${{ github.job }}-${{ matrix.os }}-${{ matrix.llvm }}-${{ matrix.build }}
+
     - name: Install psyclone_enzyme
       run: |
         sudo python3 -m pip install .
@@ -75,6 +80,8 @@ jobs:
           -DLLVM_EXTERNAL_LIT=`which lit` \
           -DENZYME_FORTRAN=ON \
           -DENZYME_FLANG=ON \
+          -DCMAKE_C_COMPILER_LAUNCHER=ccache \
+          -DCMAKE_CXX_COMPILER_LAUNCHER=ccache \
           -DCMAKE_Fortran_COMPILER="${{ matrix.compiler }}-${{ matrix.llvm }}"
         # Build Enzyme's LLVM and Flang plugins plus the Fortran bindings module
         ninja "LLVMEnzyme-${{ matrix.llvm }}" "FlangEnzyme-${{ matrix.llvm }}" EnzymeFortran
