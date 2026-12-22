@@ -23,7 +23,7 @@ concurrency:
 
 jobs:
   flang:
-    name: ${{matrix.compiler}} ${{matrix.llvm}} ${{matrix.build}}
+    name: ${{matrix.compiler}} ${{matrix.llvm}} ${{matrix.build}} Enzyme branch ${{matrix.enzyme}}
     runs-on: ${{matrix.os}}
     strategy:
       fail-fast: false
@@ -40,6 +40,9 @@ jobs:
           - 23
         psyclone:
           - "v3.3.1"
+        enzyme:
+          - "v0.0.320"
+          - "main"
     timeout-minutes: 60
     steps:
 
@@ -71,7 +74,7 @@ jobs:
     - name: Install Enzyme
       run: |
         # Clone the Enzyme repo
-        git clone https://github.com/EnzymeAD/enzyme.git
+        git clone https://github.com/EnzymeAD/enzyme.git -b ${{ matrix.enzyme }} --depth=1
         cd enzyme
         # Generate Enzyme build system
         rm -rf build && mkdir build && cd build
