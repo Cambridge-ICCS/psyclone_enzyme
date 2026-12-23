@@ -99,8 +99,11 @@ jobs:
           -DCMAKE_Fortran_COMPILER="${{ matrix.compiler }}-${{ matrix.llvm }}" \
           -DEnzyme_BINARY_DIR="../enzyme/build"
         # Download default PSyclone config file
-        mkdir -p tests/.psyclone
-        curl -o tests/.psyclone/psyclone.cfg \
+        mkdir -p .psyclone
+        curl -o .psyclone/psyclone.cfg \
           "https://raw.githubusercontent.com/stfc/PSyclone/refs/tags/${{ matrix.psyclone }}/config/psyclone.cfg"
         # Run tests
+        export PSYCLONE_CONFIG="$PWD/.psyclone/psyclone.cfg"
+        cat $PSYCLONE_CONFIG
         ninja check-psyclone-enzyme
+        ninja check-psyclone-enzyme-rewrites

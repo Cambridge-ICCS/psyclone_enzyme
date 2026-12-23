@@ -42,3 +42,4 @@ message(STATUS "Found lit: ${LLVM_EXTERNAL_LIT}")
 
 enable_testing()
 add_subdirectory(tests)
+add_subdirectory(test_rewrites)
