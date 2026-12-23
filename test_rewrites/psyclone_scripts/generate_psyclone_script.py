@@ -25,7 +25,17 @@ def trans(psyir):
 """
 
 
-def parse_descriptors(descriptor_args):
+def parse_descriptors(descriptor_args : list[str]) -> dict[str, str]:
+    """Parse a list of descriptor arguments.
+
+    The elements of list must be of the form NAME=ACTIVITY.
+
+    :param descriptor_args: list of descriptor arguments to parse.
+    :type descriptor_args: list of str
+    :return: a dictionary mapping descriptor names to activities.
+
+    :raises ValueError: if any element of the list is not of the form NAME=ACTIVITY.
+    """
     def parse_item(item):
         variable, sep, activity = item.partition("=")
         if not sep:
