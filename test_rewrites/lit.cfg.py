@@ -31,6 +31,12 @@ config.suffixes = ['.f90']
 config.environment['PATH'] = os.pathsep.join(
     [config.llvm_tools_dir, config.environment['PATH']])
 
+# When running lit the RUN commands do not inherit the parent environment
+# So the PSyclone respects the environmental variable that provides config file,
+# we need to explicitly pass it.
+if os.environ.get('PSYCLONE_CONFIG'):
+    config.environment['PSYCLONE_CONFIG'] = os.environ['PSYCLONE_CONFIG']
+
 # Substitutions used by the ! RUN lines. The paths themselves are provided
 # by the generated lit.site.cfg.py.
 config.substitutions.append(
