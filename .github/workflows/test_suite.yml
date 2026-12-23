@@ -94,3 +94,4 @@ jobs:
           "https://raw.githubusercontent.com/stfc/PSyclone/refs/tags/${{ matrix.psyclone }}/config/psyclone.cfg"
         # Run tests
         ninja check-psyclone-enzyme
+        ninja check-psyclone-enzyme-rewrites

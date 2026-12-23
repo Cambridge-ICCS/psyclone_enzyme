@@ -1,0 +1,22 @@
+@LIT_SITE_CFG_IN_HEADER@
+
+# Site-specific configuration for the PSyclone-Enzyme rewrites test suite.
+#
+# This file is configured by CMake from lit.site.cfg.py.in. The generated
+# site config lives in the build tree but points lit's test_source_root at
+# this source directory, so the tests are discovered straight from the
+# source tree; only the execution workspace (test_exec_root) lives in the
+# build tree.
+
+# Root under which lit discovers tests: the source tree.
+config.test_source_root = "@CMAKE_CURRENT_SOURCE_DIR@"
+
+# Root under which lit executes tests: the build tree.
+config.test_exec_root = "@CMAKE_CURRENT_BINARY_DIR@/.lit"
+
+# Tool paths used by the ! RUN: line substitutions in lit.cfg.py.
+config.llvm_tools_dir = "@LLVM_TOOLS_BINARY_DIR@"
+config.psyclone_executable = "@PSYCLONE_EXECUTABLE@"
+
+# Let the main config do the real work.
+lit_config.load_config(config, "@CMAKE_CURRENT_SOURCE_DIR@/lit.cfg.py")
